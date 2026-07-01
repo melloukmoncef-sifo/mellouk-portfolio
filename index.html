@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moncef — Infrastructure &amp; Self-Hosting</title>
+<meta name="description" content="Moncef — Ingénieur infrastructure. Virtualisation, conteneurs, réseau, self-hosting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #0d2438;
+    --navy-alt: #123353;
+    --navy-deep: #081827;
+    --line: #eaf3fb;
+    --line-dim: rgba(234,243,251,0.62);
+    --grid: rgba(234,243,251,0.07);
+    --online: #3ed598;
+    --amber: #f5a623;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'IBM Plex Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --maxw: 1080px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+      var(--navy);
+    background-size: 42px 42px, 42px 42px, cover;
+    color: var(--line);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: inherit; }
+
+  .wrap{
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(10px);
+    background: rgba(13,36,56,0.78);
+    border-bottom: 1px solid rgba(234,243,251,0.12);
+  }
+  .nav-inner{
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+  }
+  .nav-brand{
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .nav-brand .dot{
+    display:inline-block;
+    width:7px; height:7px;
+    border-radius:50%;
+    background: var(--online);
+    margin-right: 8px;
+    box-shadow: 0 0 6px var(--online);
+    animation: blink 2.4s ease-in-out infinite;
+  }
+  .nav-links{ display:flex; gap: 22px; list-style:none; margin:0; padding:0; }
+  .nav-links a{
+    text-decoration:none;
+    color: var(--line-dim);
+    transition: color .2s;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{ color: var(--amber); }
+
+  @keyframes blink{
+    0%, 100% { opacity: 1; }
+    50% { opacity: .35; }
+  }
+
+  /* ---------- HERO ---------- */
+  section.hero{
+    padding: 96px 0 84px;
+  }
+  .terminal{
+    border: 1px solid rgba(234,243,251,0.18);
+    background: rgba(8,24,39,0.55);
+    border-radius: 10px;
+    padding: 28px 30px;
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    max-width: 620px;
+    margin-bottom: 40px;
+  }
+  .terminal .line{ margin: 0 0 6px; color: var(--line-dim); }
+  .terminal .line .prompt{ color: var(--online); margin-right: 8px; }
+  .terminal .out{ color: var(--line); }
+  #typed-role::after{
+    content:'▌';
+    margin-left: 2px;
+    animation: blink 1s steps(2) infinite;
+    color: var(--amber);
+  }
+  #typed-role.done::after{ display:none; }
+
+  h1.title{
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    line-height: 1.05;
+    margin: 0 0 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  h1.title span{ color: var(--amber); }
+  .lede{
+    font-size: 1.15rem;
+    color: var(--line-dim);
+    max-width: 560px;
+    margin: 0 0 34px;
+  }
+  .cta-row{ display:flex; gap: 14px; flex-wrap: wrap; }
+  .btn{
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    text-decoration:none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    border: 1px solid rgba(234,243,251,0.25);
+    transition: all .2s;
+    display:inline-block;
+  }
+  .btn.primary{
+    background: var(--amber);
+    color: var(--navy-deep);
+    border-color: var(--amber);
+    font-weight: 600;
+  }
+  .btn.primary:hover{ filter: brightness(1.08); }
+  .btn.ghost:hover{ border-color: var(--amber); color: var(--amber); }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding: 70px 0; border-top: 1px solid rgba(234,243,251,0.08); }
+  .eyebrow{
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin: 0 0 10px;
+  }
+  h2.h2{
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+    margin: 0 0 34px;
+    font-weight: 600;
+  }
+
+  /* ---------- ABOUT / SYSINFO ---------- */
+  .sysinfo{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid rgba(234,243,251,0.18);
+    border-radius: 10px;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+  }
+  .sysinfo dt{
+    padding: 14px 18px;
+    color: var(--line-dim);
+    background: rgba(234,243,251,0.04);
+    border-bottom: 1px solid rgba(234,243,251,0.1);
+    border-right: 1px solid rgba(234,243,251,0.1);
+    margin:0;
+  }
+  .sysinfo dd{
+    padding: 14px 18px;
+    margin:0;
+    border-bottom: 1px solid rgba(234,243,251,0.1);
+    color: var(--line);
+  }
+  .sysinfo dt:last-of-type, .sysinfo dd:last-of-type{ border-bottom:none; }
+  .about-note{
+    margin-top: 22px;
+    color: var(--line-dim);
+    max-width: 620px;
+  }
+  .about-note strong{ color: var(--line); }
+
+  @media (max-width: 640px){
+    .sysinfo{ grid-template-columns: 1fr; }
+    .sysinfo dt{ border-right:none; }
+  }
+
+  /* ---------- SERVICES / SKILLS ---------- */
+  .service-grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .service{
+    border: 1px solid rgba(234,243,251,0.15);
+    background: rgba(234,243,251,0.03);
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+  .service-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom: 8px;
+  }
+  .service-name{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.02rem;
+  }
+  .status{
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    display:flex;
+    align-items:center;
+    gap: 6px;
+    color: var(--online);
+    letter-spacing: 0.05em;
+  }
+  .status .dot{
+    width:6px; height:6px; border-radius:50%;
+    background: var(--online);
+    box-shadow: 0 0 5px var(--online);
+    animation: blink 2.6s ease-in-out infinite;
+  }
+  .service p{
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--line-dim);
+  }
+  .service .meta{
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: rgba(234,243,251,0.4);
+  }
+
+  @media (max-width: 640px){
+    .service-grid{ grid-template-columns: 1fr; }
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .project-list{
+    display:flex;
+    flex-direction: column;
+    gap: 1px;
+    background: rgba(234,243,251,0.1);
+    border: 1px solid rgba(234,243,251,0.15);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .project{
+    background: var(--navy);
+    padding: 22px 24px;
+    display:grid;
+    grid-template-columns: 140px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .project-tag{
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--amber);
+    padding-top: 3px;
+  }
+  .project h3{
+    font-family: var(--font-display);
+    margin: 0 0 6px;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+  .project p{ margin:0; color: var(--line-dim); font-size: 0.92rem; }
+
+  @media (max-width: 640px){
+    .project{ grid-template-columns: 1fr; gap: 8px; }
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact-box{
+    border: 1px solid rgba(234,243,251,0.18);
+    border-radius: 10px;
+    padding: 34px;
+    background: rgba(8,24,39,0.45);
+    display:flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    align-items:center;
+    justify-content: space-between;
+  }
+  .contact-cmd{
+    font-family: var(--font-mono);
+    font-size: 1rem;
+  }
+  .contact-cmd .prompt{ color: var(--online); }
+  .contact-links{ display:flex; gap: 14px; flex-wrap: wrap; }
+
+  footer{
+    padding: 30px 0 50px;
+    text-align:center;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: rgba(234,243,251,0.35);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .dot, #typed-role::after{ animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand"><span class="dot"></span>mellouk.org</div>
+    <ul class="nav-links">
+      <li><a href="#about">whoami</a></li>
+      <li><a href="#services">stack</a></li>
+      <li><a href="#projects">projets</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" id="hero">
+    <div class="terminal">
+      <p class="line"><span class="prompt">moncef@mellouk:~$</span><span class="out"> whoami</span></p>
+      <p class="line out">&gt; <span id="typed-role"></span></p>
+    </div>
+    <h1 class="title">Je construis et je répare<br>des infrastructures, <span>même à l'aveugle.</span></h1>
+    <p class="lede">Virtualisation, conteneurs, réseau et self-hosting. J'aime comprendre ce qui tourne sous le capot — et le remettre en route quand ça casse, écran ou pas.</p>
+    <div class="cta-row">
+      <a href="#services" class="btn primary">Voir la stack</a>
+      <a href="#contact" class="btn ghost">Me contacter</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <p class="eyebrow">// à propos</p>
+    <h2 class="h2">Fiche système</h2>
+    <dl class="sysinfo">
+      <dt>OS</dt><dd>Debian 13 (Trixie)</dd>
+      <dt>Hyperviseur</dt><dd>VMware ESXi 9</dd>
+      <dt>Conteneurs</dt><dd>Docker + Portainer</dd>
+      <dt>Réseau</dt><dd>Nginx Proxy Manager, Cloudflare, DNS dynamique</dd>
+      <dt>Domaine</dt><dd>mellouk.org</dd>
+      <dt>Dernier incident résolu</dt><dd>Rollback ESXi 9 → 8, en SSH pur, sans écran ni clavier</dd>
+    </dl>
+    <p class="about-note">Je passe autant de temps à <strong>monter des services</strong> qu'à <strong>déboguer ceux qui refusent de démarrer</strong> — et c'est cette partie-là que je préfère : comprendre exactement pourquoi ça casse avant de corriger.</p>
+  </section>
+
+  <section id="services">
+    <p class="eyebrow">// stack</p>
+    <h2 class="h2">Services en ligne</h2>
+    <div class="service-grid">
+
+      <div class="service">
+        <div class="service-top">
+          <span class="service-name">Virtualisation</span>
+          <span class="status"><span class="dot"></span>online</span>
+        </div>
+        <p>ESXi / vSphere — provisionnement de VM, gestion de datastores, passthrough matériel.</p>
+        <div class="meta">port 443 · host client</div>
+      </div>
+
+      <div class="service">
+        <div class="service-top">
+          <span class="service-name">Conteneurisation</span>
+          <span class="status"><span class="dot"></span>online</span>
+        </div>
+        <p>Docker &amp; Docker Compose — déploiement et orchestration de services applicatifs.</p>
+        <div class="meta">portainer · bridge network</div>
+      </div>
+
+      <div class="service">
+        <div class="service-top">
+          <span class="service-name">Reverse proxy &amp; DNS</span>
+          <span class="status"><span class="dot"></span>online</span>
+        </div>
+        <p>Nginx Proxy Manager, Cloudflare, certificats SSL, DDNS pour IP dynamique.</p>
+        <div class="meta">port 80/443 · proxied</div>
+      </div>
+
+      <div class="service">
+        <div class="service-top">
+          <span class="service-name">Self-hosting</span>
+          <span class="status"><span class="dot"></span>online</span>
+        </div>
+        <p>Nextcloud, Portainer, boîtes mail sur domaine perso — hébergé et maintenu moi-même.</p>
+        <div class="meta">uptime · homelab</div>
+      </div>
+
+      <div class="service">
+        <div class="service-top">
+          <span class="service-name">Scripting &amp; automatisation</span>
+          <span class="status"><span class="dot"></span>online</span>
+        </div>
+        <p>Bash, SSH, sed/awk — diagnostics et corrections en ligne de commande, sans interface graphique.</p>
+        <div class="meta">shell · headless</div>
+      </div>
+
+      <div class="service">
+        <div class="service-top">
+          <span class="service-name">Résolution d'incidents</span>
+          <span class="status"><span class="dot" style="background:var(--amber); box-shadow:0 0 5px var(--amber);"></span>tested in prod</span>
+        </div>
+        <p>Sous pression, sans écran ni clavier si besoin — et sauvegarde de config avant chaque manipulation.</p>
+        <div class="meta">rollback · recovery</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="projects">
+    <p class="eyebrow">// projets</p>
+    <h2 class="h2">Déployés récemment</h2>
+    <div class="project-list">
+      <div class="project">
+        <span class="project-tag">01 · CLOUD</span>
+        <div>
+          <h3>Home Cloud</h3>
+          <p>Nextcloud auto-hébergé derrière reverse proxy, certificats Cloudflare Origin, accessible de n'importe où sur mellouk.org.</p>
+        </div>
+      </div>
+      <div class="project">
+        <span class="project-tag">02 · MEDIA</span>
+        <div>
+          <h3>Serveur média</h3>
+          <p>Jellyfin en cours de déploiement — streaming personnel, sans dépendre d'un service tiers.</p>
+        </div>
+      </div>
+      <div class="project">
+        <span class="project-tag">03 · MAIL</span>
+        <div>
+          <h3>Messagerie sur domaine propre</h3>
+          <p>Réception et redirection d'e-mails sur mellouk.org, configurée avec SPF et enregistrements MX dédiés.</p>
+        </div>
+      </div>
+      <div class="project">
+        <span class="project-tag">04 · SITE</span>
+        <div>
+          <h3>Ce portfolio</h3>
+          <p>Hébergé gratuitement sur Cloudflare Pages, déployé automatiquement à chaque mise à jour du dépôt Git.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <p class="eyebrow">// contact</p>
+    <h2 class="h2">Parlons infra</h2>
+    <div class="contact-box">
+      <p class="contact-cmd"><span class="prompt">$</span> mail moncef@mellouk.org</p>
+      <div class="contact-links">
+        <a class="btn primary" href="mailto:contact@mellouk.org">Envoyer un e-mail</a>
+        <a class="btn ghost" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="https://linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  mellouk.org — build &amp; déployé via Cloudflare Pages — status: online
+</footer>
+
+<script>
+  (function(){
+    var text = "Moncef — Ingénieur Infrastructure & Self-Hosting";
+    var el = document.getElementById('typed-role');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduced) {
+      el.textContent = text;
+      el.classList.add('done');
+      return;
+    }
+
+    var i = 0;
+    function type(){
+      if (i <= text.length){
+        el.textContent = text.slice(0, i);
+        i++;
+        setTimeout(type, 28);
+      } else {
+        el.classList.add('done');
+      }
+    }
+    type();
+  })();
+</script>
+
+</body>
+</html>
