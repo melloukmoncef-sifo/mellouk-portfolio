@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mellouk IT Services</title>
+  <meta name="description" content="Services IT, sécurité, cloud, réseaux et support pour entreprises." />
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#111827;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --accent:#2563eb;
+      --soft:#f8fafc;
+      --card:#ffffff;
+      --shadow:0 12px 40px rgba(15,23,42,.08);
+      --radius:24px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,92vw);margin:auto}
+    .muted{color:var(--muted)}
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:10;
+      background:rgba(255,255,255,.88);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--line);
+    }
+
+    nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:18px 0;
+    }
+
+    .brand{
+      font-weight:800;
+      letter-spacing:.2px;
+      font-size:18px;
+    }
+
+    .menu{
+      display:flex;
+      gap:22px;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .hero{
+      padding:92px 0 70px;
+      background:linear-gradient(180deg,#fff,#f8fbff);
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:34px;
+      align-items:center;
+    }
+
+    h1{
+      font-size:clamp(42px,5vw,70px);
+      line-height:1.02;
+      margin:0 0 18px;
+      letter-spacing:-1px;
+    }
+
+    .lead{
+      font-size:18px;
+      color:var(--muted);
+      max-width:60ch;
+    }
+
+    .actions{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:28px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:14px 22px;
+      border-radius:14px;
+      font-weight:700;
+      border:1px solid var(--line);
+      transition:.2s ease;
+    }
+
+    .btn:hover{transform:translateY(-1px)}
+    .btn.primary{
+      background:var(--accent);
+      color:#fff;
+      border-color:var(--accent);
+      box-shadow:0 10px 24px rgba(37,99,235,.18);
+    }
+
+    .btn.ghost{
+      background:#fff;
+    }
+
+    .panel{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:28px;
+      box-shadow:var(--shadow);
+    }
+
+    section{
+      padding:78px 0;
+      border-top:1px solid var(--line);
+    }
+
+    h2{
+      font-size:34px;
+      margin:0 0 12px;
+      letter-spacing:-.6px;
+    }
+
+    .sub{
+      color:var(--muted);
+      max-width:72ch;
+      margin:0;
+    }
+
+    .grid3{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+      margin-top:28px;
+    }
+
+    .card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:24px;
+    }
+
+    .card h3{
+      margin:0 0 10px;
+      font-size:20px;
+    }
+
+    .steps{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:16px;
+      margin-top:28px;
+    }
+
+    .step{
+      padding:22px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:var(--soft);
+    }
+
+    .n{
+      display:inline-flex;
+      width:34px;
+      height:34px;
+      border-radius:999px;
+      align-items:center;
+      justify-content:center;
+      background:var(--accent);
+      color:#fff;
+      font-weight:800;
+      margin-bottom:12px;
+    }
+
+    .two{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+      align-items:start;
+    }
+
+    form{
+      display:grid;
+      gap:12px;
+    }
+
+    input,textarea{
+      width:100%;
+      padding:14px 16px;
+      border:1px solid var(--line);
+      border-radius:14px;
+      font:inherit;
+      background:#fff;
+      outline:none;
+    }
+
+    input:focus,textarea:focus{
+      border-color:var(--accent);
+      box-shadow:0 0 0 4px rgba(37,99,235,.08);
+    }
+
+    textarea{
+      min-height:150px;
+      resize:vertical;
+    }
+
+    .faq{
+      display:grid;
+      gap:12px;
+      margin-top:22px;
+    }
+
+    .q{
+      padding:18px 20px;
+      border:1px solid var(--line);
+      border-radius:16px;
+      background:#fff;
+    }
+
+    .cta{
+      background:#0f172a;
+      color:#fff;
+      border-radius:28px;
+      padding:34px;
+      display:flex;
+      justify-content:space-between;
+      gap:24px;
+      align-items:center;
+    }
+
+    .cta p{
+      color:#cbd5e1;
+      max-width:60ch;
+      margin:8px 0 0;
+    }
+
+    footer{
+      padding:34px 0 54px;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    @media (max-width:900px){
+      .hero-grid,.grid3,.steps,.two,.cta{
+        grid-template-columns:1fr;
+        display:grid;
+      }
+      .menu{display:none}
+      section{padding:58px 0}
+      h1{font-size:clamp(36px,10vw,54px)}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="brand">Mellouk IT Services</div>
+      <div class="menu">
+        <a href="#apropos">À propos</a>
+        <a href="#services">Services</a>
+        <a href="#process">Processus</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Des services IT simples, fiables et élégants.</h1>
+        <p class="lead">
+          Infogérance, cybersécurité, cloud, réseaux et support pour accompagner votre entreprise avec une approche claire, moderne et orientée résultats.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#contact">Demander un devis</a>
+          <a class="btn ghost" href="#services">Découvrir les services</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <strong style="display:block;font-size:18px;margin-bottom:12px">Pourquoi nous choisir</strong>
+        <p class="muted">• Réactivité et accompagnement personnalisé.</p>
+        <p class="muted">• Sécurité et continuité de service.</p>
+        <p class="muted">• Solutions adaptées aux PME et professionnels.</p>
+        <p class="muted">• Design propre, blanc, minimal et premium.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="apropos">
+    <div class="wrap">
+      <h2>À propos</h2>
+      <p class="sub">
+        Basé à Casablanca, ce site met en avant une image professionnelle et épurée pour présenter vos prestations IT avec clarté.
+      </p>
+
+      <div class="grid3">
+        <div class="card">
+          <h3>Expertise</h3>
+          <p class="muted">Une présentation nette de vos compétences en ingénierie et services IT.</p>
+        </div>
+        <div class="card">
+          <h3>Qualité</h3>
+          <p class="muted">Une structure rassurante, pensée pour inspirer confiance et simplicité.</p>
+        </div>
+        <div class="card">
+          <h3>Contact</h3>
+          <p class="muted">Un parcours direct vers la prise de contact et la demande de devis.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>Services</h2>
+      <p class="sub">
+        Une offre claire en une page, avec les prestations les plus demandées par les entreprises.
+      </p>
+
+      <div class="grid3">
+        <div class="card">
+          <h3>Support & Infogérance</h3>
+          <p class="muted">Assistance, maintenance, supervision et résolution rapide des incidents.</p>
+        </div>
+        <div class="card">
+          <h3>Cybersécurité</h3>
+          <p class="muted">Protection des postes, sauvegardes, pare-feu et bonnes pratiques de sécurité.</p>
+        </div>
+        <div class="card">
+          <h3>Cloud & Réseaux</h3>
+          <p class="muted">Migration, VPN, réseau interne, hébergement et continuité de service.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <h2>Processus</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="n">1</div>
+          <h3>Diagnostic</h3>
+          <p class="muted">Analyse des besoins et de l’existant.</p>
+        </div>
+        <div class="step">
+          <div class="n">2</div>
+          <h3>Proposition</h3>
+          <p class="muted">Solution adaptée, simple et efficace.</p>
+        </div>
+        <div class="step">
+          <div class="n">3</div>
+          <h3>Mise en œuvre</h3>
+          <p class="muted">Déploiement rapide et suivi technique.</p>
+        </div>
+        <div class="step">
+          <div class="n">4</div>
+          <h3>Support</h3>
+          <p class="muted">Accompagnement continu et maintenance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap two">
+      <div>
+        <h2>Contact</h2>
+        <p class="sub">
+          Le formulaire envoie directement les messages à <strong>moncef.mellouk@mellouk.org</strong> via EmailJS.
+        </p>
+
+        <form id="contact-form">
+          <input type="text" name="from_name" placeholder="Nom complet" required />
+          <input type="email" name="from_email" placeholder="Adresse email" required />
+          <input type="tel" name="phone" placeholder="Téléphone" />
+          <textarea name="message" placeholder="Votre message" required></textarea>
+          <button class="btn primary" type="submit">Envoyer</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-top:0">Informations</h3>
+        <p class="muted">Casablanca, Maroc</p>
+        <p class="muted">Email : moncef.mellouk@mellouk.org</p>
+        <p class="muted">Support : réponses rapides selon disponibilité.</p>
+
+        <div class="faq">
+          <div class="q">
+            <strong>Comment fonctionne l’envoi ?</strong>
+            <p class="muted">Le formulaire est connecté à EmailJS, donc aucun serveur n’est nécessaire.</p>
+          </div>
+          <div class="q">
+            <strong>Le site reste-t-il rapide ?</strong>
+            <p class="muted">Oui, la solution est légère et adaptée à un site statique.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2 style="margin:0">Prêt à lancer votre site ?</h2>
+          <p>Ce modèle one-page est pensé pour être beau, sobre et professionnel, avec une base claire à personnaliser.</p>
+        </div>
+        <a class="btn primary" href="#contact">Commencer maintenant</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Mellouk IT Services — One-page site</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  emailjs.init({ publicKey: "TA_PUBLIC_KEY" });
+
+  document.getElementById("contact-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    emailjs.sendForm("TON_SERVICE_ID", "TON_TEMPLATE_ID", this)
+      .then(() => {
+        alert("Message envoyé avec succès !");
+        this.reset();
+      })
+      .catch((error) => {
+        console.error(error);
+        alert("Erreur lors de l'envoi.");
+      });
+  });
+</script>
+
+</body>
+</html>
