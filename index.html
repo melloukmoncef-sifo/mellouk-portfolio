@@ -4,18 +4,19 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Mellouk IT Services</title>
-  <meta name="description" content="Services IT, sécurité, cloud, réseaux et support pour entreprises." />
+  <meta name="description" content="Services IT, cybersécurité, cloud, réseaux et support pour entreprises." />
   <style>
     :root{
       --bg:#ffffff;
-      --text:#111827;
-      --muted:#6b7280;
+      --text:#0f172a;
+      --muted:#64748b;
       --line:#e5e7eb;
       --accent:#2563eb;
+      --accent-2:#0f172a;
       --soft:#f8fafc;
       --card:#ffffff;
-      --shadow:0 12px 40px rgba(15,23,42,.08);
-      --radius:24px;
+      --shadow:0 18px 50px rgba(15,23,42,.08);
+      --radius:26px;
     }
 
     *{box-sizing:border-box}
@@ -29,16 +30,16 @@
     }
 
     a{color:inherit;text-decoration:none}
-    .wrap{width:min(1120px,92vw);margin:auto}
+    .wrap{width:min(1180px,92vw);margin:auto}
     .muted{color:var(--muted)}
 
     header{
       position:sticky;
       top:0;
-      z-index:10;
-      background:rgba(255,255,255,.88);
-      backdrop-filter:blur(12px);
-      border-bottom:1px solid var(--line);
+      z-index:20;
+      background:rgba(255,255,255,.82);
+      backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(229,231,235,.85);
     }
 
     nav{
@@ -50,47 +51,60 @@
 
     .brand{
       font-weight:800;
-      letter-spacing:.2px;
+      letter-spacing:-.3px;
       font-size:18px;
     }
 
     .menu{
       display:flex;
-      gap:22px;
+      gap:24px;
       color:var(--muted);
       font-size:14px;
     }
 
     .hero{
       padding:92px 0 70px;
-      background:linear-gradient(180deg,#fff,#f8fbff);
+      background:
+        radial-gradient(circle at top left, rgba(37,99,235,.08), transparent 30%),
+        linear-gradient(180deg,#fff,#f8fbff);
     }
 
     .hero-grid{
       display:grid;
       grid-template-columns:1.15fr .85fr;
-      gap:34px;
+      gap:36px;
       align-items:center;
     }
 
+    .eyebrow{
+      display:inline-flex;
+      padding:8px 14px;
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:999px;
+      font-size:13px;
+      color:var(--muted);
+      margin-bottom:18px;
+    }
+
     h1{
-      font-size:clamp(42px,5vw,70px);
+      font-size:clamp(44px,5vw,72px);
       line-height:1.02;
       margin:0 0 18px;
-      letter-spacing:-1px;
+      letter-spacing:-1.4px;
     }
 
     .lead{
       font-size:18px;
       color:var(--muted);
-      max-width:60ch;
+      max-width:62ch;
     }
 
     .actions{
       display:flex;
       gap:14px;
       flex-wrap:wrap;
-      margin-top:28px;
+      margin-top:30px;
     }
 
     .btn{
@@ -102,6 +116,7 @@
       font-weight:700;
       border:1px solid var(--line);
       transition:.2s ease;
+      cursor:pointer;
     }
 
     .btn:hover{transform:translateY(-1px)}
@@ -109,7 +124,13 @@
       background:var(--accent);
       color:#fff;
       border-color:var(--accent);
-      box-shadow:0 10px 24px rgba(37,99,235,.18);
+      box-shadow:0 12px 26px rgba(37,99,235,.18);
+    }
+
+    .btn.dark{
+      background:var(--accent-2);
+      color:#fff;
+      border-color:var(--accent-2);
     }
 
     .btn.ghost{
@@ -122,6 +143,26 @@
       border-radius:var(--radius);
       padding:28px;
       box-shadow:var(--shadow);
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+      margin-top:18px;
+    }
+
+    .stat{
+      background:var(--soft);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:16px;
+    }
+
+    .stat strong{
+      display:block;
+      font-size:22px;
+      margin-bottom:4px;
     }
 
     section{
@@ -153,6 +194,7 @@
       border:1px solid var(--line);
       border-radius:20px;
       padding:24px;
+      box-shadow:0 10px 28px rgba(15,23,42,.04);
     }
 
     .card h3{
@@ -233,20 +275,34 @@
     }
 
     .cta{
-      background:#0f172a;
+      background:linear-gradient(135deg,#0f172a,#111827);
       color:#fff;
       border-radius:28px;
-      padding:34px;
+      padding:36px;
       display:flex;
       justify-content:space-between;
       gap:24px;
       align-items:center;
+      box-shadow:var(--shadow);
     }
 
     .cta p{
       color:#cbd5e1;
       max-width:60ch;
       margin:8px 0 0;
+    }
+
+    .whatsapp-wrap{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:16px;
+    }
+
+    .wa{
+      background:#25d366;
+      color:#fff;
+      border-color:#25d366;
     }
 
     footer{
@@ -286,12 +342,15 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <h1>Des services IT simples, fiables et élégants.</h1>
+        <div class="eyebrow">Solutions IT premium • Casablanca</div>
+        <h1>Des services IT élégants, fiables et orientés performance.</h1>
         <p class="lead">
-          Infogérance, cybersécurité, cloud, réseaux et support pour accompagner votre entreprise avec une approche claire, moderne et orientée résultats.
+          Infogérance, cybersécurité, cloud, réseaux et support pour accompagner votre entreprise avec une image moderne, claire et professionnelle.
         </p>
+
         <div class="actions">
           <a class="btn primary" href="#contact">Demander un devis</a>
+          <a class="btn dark" href="https://wa.me/212600000000?text=Bonjour%20Moncef%2C%20je%20souhaite%20avoir%20plus%20d%27informations%20sur%20vos%20services%20IT." target="_blank" rel="noopener">WhatsApp</a>
           <a class="btn ghost" href="#services">Découvrir les services</a>
         </div>
       </div>
@@ -301,7 +360,13 @@
         <p class="muted">• Réactivité et accompagnement personnalisé.</p>
         <p class="muted">• Sécurité et continuité de service.</p>
         <p class="muted">• Solutions adaptées aux PME et professionnels.</p>
-        <p class="muted">• Design propre, blanc, minimal et premium.</p>
+        <p class="muted">• Design blanc, minimal, premium.</p>
+
+        <div class="stats">
+          <div class="stat"><strong>24/7</strong><span class="muted">Support</span></div>
+          <div class="stat"><strong>100%</strong><span class="muted">Clarté</span></div>
+          <div class="stat"><strong>1</strong><span class="muted">Page</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -310,7 +375,7 @@
     <div class="wrap">
       <h2>À propos</h2>
       <p class="sub">
-        Basé à Casablanca, ce site met en avant une image professionnelle et épurée pour présenter vos prestations IT avec clarté.
+        Basé à Casablanca, ce site met en avant une identité sobre et haut de gamme pour présenter vos prestations IT avec une lecture fluide et rassurante.
       </p>
 
       <div class="grid3">
@@ -334,7 +399,7 @@
     <div class="wrap">
       <h2>Services</h2>
       <p class="sub">
-        Une offre claire en une page, avec les prestations les plus demandées par les entreprises.
+        Une offre claire en une page, avec les prestations les plus utiles pour les entreprises modernes.
       </p>
 
       <div class="grid3">
@@ -403,7 +468,7 @@
         <h3 style="margin-top:0">Informations</h3>
         <p class="muted">Casablanca, Maroc</p>
         <p class="muted">Email : moncef.mellouk@mellouk.org</p>
-        <p class="muted">Support : réponses rapides selon disponibilité.</p>
+        <p class="muted">WhatsApp : bouton disponible en un clic.</p>
 
         <div class="faq">
           <div class="q">
@@ -411,8 +476,8 @@
             <p class="muted">Le formulaire est connecté à EmailJS, donc aucun serveur n’est nécessaire.</p>
           </div>
           <div class="q">
-            <strong>Le site reste-t-il rapide ?</strong>
-            <p class="muted">Oui, la solution est légère et adaptée à un site statique.</p>
+            <strong>Puis-je aussi vous contacter sur WhatsApp ?</strong>
+            <p class="muted">Oui, le bouton ouvre directement une conversation avec un message pré-rempli.</p>
           </div>
         </div>
       </div>
@@ -424,16 +489,19 @@
       <div class="cta">
         <div>
           <h2 style="margin:0">Prêt à lancer votre site ?</h2>
-          <p>Ce modèle one-page est pensé pour être beau, sobre et professionnel, avec une base claire à personnaliser.</p>
+          <p>Cette version premium combine sobriété, efficacité et contact rapide via formulaire ou WhatsApp.</p>
         </div>
-        <a class="btn primary" href="#contact">Commencer maintenant</a>
+        <div class="whatsapp-wrap">
+          <a class="btn wa" href="https://wa.me/212600000000?text=Bonjour%20Moncef%2C%20je%20souhaite%20discuter%20de%20mon%20projet." target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn primary" href="#contact">Commencer maintenant</a>
+        </div>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Mellouk IT Services — One-page site</div>
+  <div class="wrap">© 2026 Mellouk IT Services — One-page premium</div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
@@ -442,7 +510,6 @@
 
   document.getElementById("contact-form").addEventListener("submit", function(e) {
     e.preventDefault();
-
     emailjs.sendForm("TON_SERVICE_ID", "TON_TEMPLATE_ID", this)
       .then(() => {
         alert("Message envoyé avec succès !");
